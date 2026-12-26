@@ -1015,6 +1015,278 @@ body.theme-dark .title-scene .btn-primary {
   opacity: 0.78;
 }
 
+/* ============================================================
+   Interactive Upgrades (Scratch Fog, Tension, dB, Drag Line, Peel)
+   ============================================================ */
+
+/* Chapter 1: Scratch-off Fog Canvas */
+.fog-wipe-box {
+  position: relative;
+  height: 150px;
+  border-radius: var(--radius-sm);
+  background: #f5efe2;
+  border: 1px dashed rgba(35, 32, 28, 0.25);
+  margin: 1.4rem 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.65rem;
+  user-select: none;
+  touch-action: none;
+}
+
+.fog-under-content {
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.fog-under-content p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--paper-ink);
+  margin: 0 0 0.7rem;
+}
+
+.fog-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 0.55s ease;
+}
+
+.fog-canvas.cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wipe-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--paper-muted);
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+/* Chapter 2: Live tension bar & choice buttons */
+.tension-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.tension-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--paper-muted);
+  white-space: nowrap;
+}
+
+.tension-track {
+  flex: 1;
+  height: 7px;
+  background: rgba(35, 32, 28, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tension-fill {
+  height: 100%;
+  width: 30%;
+  background: var(--amber);
+  transition: width 0.18s linear, background-color 0.25s ease;
+}
+
+.tension-fill.high {
+  background: var(--stamp-red);
+}
+
+.choice-stack {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0;
+}
+
+.choice-btn {
+  text-align: left;
+  padding: 0.85rem 1.05rem;
+  background: var(--surface-muted);
+  border: 1px solid rgba(35, 32, 28, 0.18);
+  border-radius: var(--radius-sm);
+  color: var(--paper-ink);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.choice-btn:hover {
+  border-color: var(--paper-ink);
+  background: #ffffff;
+  transform: translateX(3px);
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--paper-muted);
+  margin-top: 0.6rem;
+  opacity: 0.8;
+}
+
+/* Chapter 3: Decibel meter & pop ripple */
+.db-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--paper-muted);
+}
+
+.db-value {
+  font-weight: 600;
+  color: var(--stamp-red);
+  transition: color 0.35s ease;
+}
+
+.db-value.quiet {
+  color: var(--sage);
+}
+
+.noise-chip {
+  transition: left 1.1s ease-in-out, top 1.1s ease-in-out, transform 0.22s ease, opacity 0.28s ease;
+}
+
+.pop-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 235, 224, 0.85);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  animation: ripple-out 0.5s ease-out forwards;
+}
+
+@keyframes ripple-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(5.5);
+  }
+}
+
+/* Chapter 4: Live drag-to-connect SVG line & micro-example */
+.graph-wrap {
+  touch-action: none;
+}
+
+.graph-edge-preview {
+  stroke: rgba(212, 118, 50, 0.72);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 5;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.node-example {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--sage);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-height 0.3s ease;
+}
+
+.graph-node.connected .node-example {
+  opacity: 1;
+  max-height: 24px;
+}
+
+.graph-sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Epilogue: Peelable stickers & stats */
+.sticker-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.9rem 0 1.2rem;
+}
+
+.peel-sticker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.42rem 0.78rem;
+  border: 1.5px solid var(--stamp-red);
+  color: var(--stamp-red);
+  background: rgba(182, 59, 54, 0.08);
+  border-radius: 3px;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+.peel-sticker:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.peel-sticker:hover:not(.peeled) {
+  transform: scale(1.06) rotate(0deg);
+  background: rgba(182, 59, 54, 0.15);
+}
+
+.peel-sticker.peeled {
+  border-color: rgba(102, 95, 85, 0.28);
+  color: var(--ink-dim);
+  background: transparent;
+  text-decoration: line-through;
+  transform: rotate(0deg) scale(0.94);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(31, 28, 24, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--paper-muted);
+}
+
+.stats-strip strong {
+  color: var(--paper-ink);
+  font-weight: 600;
+}
+
 /* Mobile adjustments */
 @media (max-width: 600px) {
   .graph-wrap {
