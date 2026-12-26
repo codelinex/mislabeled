@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISLABELED — An Interactive Story About Finding How Your Mind Works</title>
+  <meta
+    name="description"
+    content="A short, tactile interactive story about misdiagnosis, sensory overload, and discovering that your brain isn't broken — it just learns differently."
+  />
+  <meta property="og:title" content="MISLABELED" />
+  <meta
+    property="og:description"
+    content="An interactive 4-minute experience about carrying the wrong labels until you learn to think in your own language."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <!-- Subtle archival grain texture overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Medication fog / visual filter layer -->
+  <div id="fog-layer" class="fog-layer" aria-hidden="true"></div>
+
+  <!-- Top minimal chrome -->
+  <header class="top-bar">
+    <div class="case-id" id="case-id">CASE FILE // 17—33</div>
+    <div class="top-controls">
+      <div class="stamp-tray" id="stamp-tray" aria-label="Collected labels"></div>
+      <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle sound" aria-pressed="true">
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="sound-label">SOUND ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Chapter progress line -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Main stage -->
+  <main id="stage" class="stage" tabindex="-1">
+    <!-- Dynamic screen content rendered cleanly by game.js -->
+  </main>
+
+  <!-- Heavy rubber stamp overlay animation -->
+  <div id="stamp-overlay" class="stamp-overlay" aria-hidden="true">
+    <div id="stamp-mark" class="stamp-mark"></div>
+  </div>
+
+  <!-- Toast notification for copy share / subtle feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Persistent gentle disclaimer -->
+  <footer class="bottom-bar">
+    <span class="footer-note">
+      An artistic interactive reflection — not medical advice or a clinical diagnosis.
+    </span>
+    <button id="restart-mini" class="text-btn hidden" type="button">RESTART</button>
+  </footer>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
